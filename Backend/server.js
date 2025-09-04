@@ -5,6 +5,9 @@ import dotenv from 'dotenv';
 import cors from 'cors';
 import connectDB from './utils/connectDB.js';
 import authRoutes from './routes/auth.js';
+import foodRoutes from './routes/food.js';  // ✅ ADD THIS LINE
+import logRoutes from './routes/log.js';  // Add this import
+
 
 dotenv.config();
 connectDB();
@@ -20,7 +23,9 @@ app.get('/', (req, res) => {
   res.send('NutriTrack API is running...');
 });
 
-app.use('/api/auth', authRoutes);
+app.use('/api/auth', authRoutes);  // Auth routes
+app.use('/api/food', foodRoutes);  // ✅ ADD THIS LINE (Food search)
+app.use('/api/log', logRoutes);  // Add this line
 
 // Error handling middleware
 app.use((err, req, res, next) => {
